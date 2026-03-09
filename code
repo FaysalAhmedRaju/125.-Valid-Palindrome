@@ -1,0 +1,37 @@
+/**
+ * @param {string} s
+ * @return {boolean}
+ */
+var isPalindrome = function(s) {
+    //============= solution 1 =======
+    // console.log("string status: ", s);
+
+    // let c = s.toLowerCase().replace(/[^a-z0-9]/g, "");
+    // let r = c.split("").reverse().join("");
+    // console.log("upate string: ", c);
+    // console.log("reverse string: ", r);
+
+    // return c === r;
+
+    // ====== two pointer solutons =============
+
+    let l = 0;
+    let r = s.length - 1;
+
+    while(l < r){
+        while(l < r && !/[a-z0-9]/i.test(s[l])){ // ignore space, ",", ":"
+               console.log("Skipping left:", s[l]);
+            l++;
+        }
+
+        while(l < r && !/[a-z0-9]/i.test(s[r])){
+            r--;
+        }
+            if(s[l].toLowerCase() !== s[r].toLowerCase()){
+                return false;
+            }
+            l++;
+            r--;
+    }
+    return true;
+};
